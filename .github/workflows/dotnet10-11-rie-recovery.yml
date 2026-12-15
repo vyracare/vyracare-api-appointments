@@ -101,7 +101,7 @@ jobs:
             if [ "$name" = old ]; then stage="$work/old-rie"; else stage="$work/candidate-rie"; fi
             id="$(docker run -d --network "$network" --network-alias "$alias" -v "$stage:/var/task:ro" \
               -e 'DOTNET_SYSTEM_GLOBALIZATION_APPLOCALICU=67' -e 'AWS_EC2_METADATA_DISABLED=true' \
-              -e 'Jwt__Key=synthetic-appointments-key-never-use-for-real' -e 'Jwt__Issuer=synthetic' -e 'Jwt__Audience=synthetic' \
+              -e 'Jwt__Key=synthetic-appointments-rie-never-use-for-real' -e 'Jwt__Issuer=synthetic' -e 'Jwt__Audience=synthetic' \
               -e 'Mongo__ConnectionString=mongodb://mongo:27017/?serverSelectionTimeoutMS=5000' \
               -e 'Mongo__Database=synthetic_appointments' appointments-rie-runtime unused)"
             if [ "$name" = old ]; then old="$id"; else candidate="$id"; fi
