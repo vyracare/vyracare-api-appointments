@@ -1,7 +1,9 @@
 name: .NET 11 appointments pilot (no deployment)
 on:
   push:
-    branches: [experiment/dotnet11-appointments, experiment/appointments-dotnet11-security]
+    branches: [experiment/dotnet11-appointments, experiment/appointments-dotnet11-security, codex/dotnet11-refresh-20261220]
+  pull_request:
+    branches: [develop]
   workflow_dispatch:
 permissions:
   contents: read
